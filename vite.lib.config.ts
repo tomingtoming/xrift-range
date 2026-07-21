@@ -15,6 +15,7 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
       include: ['src'],
+      exclude: ['src/dev.tsx'],
       outDir: 'lib',
     }),
   ],

@@ -5,6 +5,7 @@ import { Group, Matrix4, Quaternion, Vector3 } from 'three'
 import { Interactable, useInstanceState, useUsers } from '@xrift/world-components'
 import { useGrabbable } from 'xrift-grab'
 import type { Hand } from 'xrift-grab'
+import { ControllerRayHider } from './controllerRay'
 import { desktopHandApprox, handToWorld, handWorldQuaternion } from './math'
 import { makeSyncKeys, roundMm } from './types'
 import type { Holder, PoseSnap, TriggerState } from './types'
@@ -54,6 +55,8 @@ export interface RangeWeaponProps {
   viewOffset: [number, number, number]
   /** 連射間隔（秒）。既定0.15 */
   cooldownS?: number
+  /** VRで保持中、その手のコントローラーレイを消す（射線との誤認防止）。既定true */
+  hideControllerRay?: boolean
   /** クリック掴みの吹き出し文言 */
   interactionText: string
   /** クリック掴み時の既定オフセット */
@@ -85,6 +88,7 @@ export const RangeWeapon = ({
   muzzleLocal,
   viewOffset,
   cooldownS = 0.15,
+  hideControllerRay = true,
   interactionText,
   defaultGrabOffset,
   apiRef,
@@ -112,6 +116,13 @@ export const RangeWeapon = ({
 
   const onFireRef = useRef(onFire)
   onFireRef.current = onFire
+
+  const rayHider = useRef<ControllerRayHider | null>(null)
+  if (rayHider.current === null) rayHider.current = new ControllerRayHider()
+  useEffect(() => {
+    const hider = rayHider.current
+    return () => hider?.restore()
+  }, [])
 
   const restingWorldPose = useCallback(
     (outPos: Vector3, outQuat: Quaternion) => {
@@ -175,11 +186,15 @@ export const RangeWeapon = ({
     }
   }, [apiRef, grabViaClick, drop, setDropPose])
 
-  useFrame(({ camera, clock }) => {
+  useFrame(({ camera, clock, gl, scene }) => {
     const g = groupRef.current
     if (!g) return
     const h = holderRef.current
     const now = nowSec()
+
+    // 自分がVRで握っている間だけその手のレイを消す（放す/落とす/非VRでは毎フレーム復元側に倒れる）
+    const mineInHand = h !== null && h.id === myIdRef.current
+    rayHider.current?.update(gl, scene, hideControllerRay && mineInHand ? h!.hand : null)
 
     if (h === null) {
       // ラック/置き場で静止

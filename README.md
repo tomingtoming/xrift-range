@@ -13,7 +13,11 @@ toming工房のシューティングレンジから切り出したもので、�
   持ち主/置き姿勢のインスタンス同期・VR/デスクトップ両対応の構え・セミオート発射判定・退出者の5秒自動返却。
   見た目はchildrenで差し替え（光線銃でもコルク銃でも）
 - **`useTriggerInput`** — VRトリガー/マウスの入力ref（DcPen方式）
-- **`HitBursts`** — 命中演出の発光リングプール（完全ref制御・state更新ゼロ）
+- **`HitBursts`** — 命中演出の発光リングプール（完全ref制御・state更新ゼロ・常に視線正対ビルボード）
+- **`ControllerRayHider`** — VRで武器を握っている手のコントローラーレイを消す（射線との誤認防止）。
+  `RangeWeapon` には組み込み済み（`hideControllerRay={false}` で無効化）。XRiftホストの
+  @react-three/xr 実装（target-ray-space配下のBoxGeometryレイ・毎フレームvisible上書き→layersで消す）に
+  依存するため、ホスト側が変わって見つからないときは何もしない安全設計
 - **`RingTargetDisc` + 的の道具箱** — ブルズアイ的・往復運動（壁時計同期＝通信なし）・リング得点・ポップ演出係数
 - **`CjkLabel`** — CanvasTextureによるCJK/絵文字対応テキスト（フォント同梱不要）
 - **`playPew` / `playHit`** — WebAudio合成の発射音・命中音（音源ファイル不要・距離減衰つき）

@@ -1,6 +1,6 @@
 {
   "name": "xrift-range",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shooting-range toolkit for react-three-fiber / WebXR worlds — projectile sim, trigger weapons, targets, hit FX, CJK labels. 射的レンジ構築キット",
   "type": "module",
   "main": "./lib/index.js",
@@ -18,6 +18,7 @@
     "LICENSE"
   ],
   "scripts": {
+    "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build:lib": "vite build --config vite.lib.config.ts",
     "build": "tsc --noEmit && vite build --config vite.lib.config.ts",
@@ -32,12 +33,14 @@
   },
   "devDependencies": {
     "@react-three/fiber": "^9.5.0",
+    "@react-three/xr": "^6.6.30",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.183.1",
     "@types/webxr": "^0.5.24",
     "@vitejs/plugin-react": "^5.1.4",
     "@xrift/world-components": "^0.41.0",
+    "iwer": "^2.3.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "three": "^0.183.1",

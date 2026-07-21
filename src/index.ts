@@ -9,6 +9,7 @@ export { RingTargetDisc, targetPosAt, ringPoints, segPointDist, targetPopScale }
 export type { TargetDef, RingTargetDiscProps } from './RingTargets'
 export { CjkLabel } from './CjkLabel'
 export type { CjkLabelProps } from './CjkLabel'
+export { ControllerRayHider } from './controllerRay'
 export { playPew, playHit } from './sfx'
 export { makeSyncKeys, roundMm } from './types'
 export type { Bounds, Holder, PoseSnap, ProjectileKind, TriggerState } from './types'
