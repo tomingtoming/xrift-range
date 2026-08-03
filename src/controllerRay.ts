@@ -49,7 +49,9 @@ export class ControllerRayHider {
       if (!found) return
       this.group = found.group
       this.mesh = found.mesh
-      this.savedMask = found.mesh.layers.mask
+      // 複数のRangeWeaponが同じレイを順に受け持つと、先客がmask=0にした値を
+      // savedMaskに拾って復元後もレイが消えっぱなしになる。0は既定の1に正規化する
+      this.savedMask = found.mesh.layers.mask || 1
     }
     this.mesh.layers.mask = 0
   }

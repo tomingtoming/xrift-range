@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import type { MutableRefObject, ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Group, Matrix4, Quaternion, Vector3 } from 'three'
-import { Interactable, useInstanceState, useUsers } from '@xrift/world-components'
+import { Interactable, LAYERS, useInstanceState, useUsers } from '@xrift/world-components'
 import { useGrabbable } from 'xrift-grab'
 import type { Hand } from 'xrift-grab'
 import { ControllerRayHider } from './controllerRay'
@@ -123,6 +123,19 @@ export const RangeWeapon = ({
     const hider = rayHider.current
     return () => hider?.restore()
   }, [])
+
+  // 誰かが保持中はINTERACTABLEレイヤーを外す。ホストのレイビームはこのレイヤーに
+  // 当たる限り描かれるため、enabled=false（ツールチップ/クリック抑止）だけでは
+  // 構えた銃を指す反対の手のレイが出続ける（レイ非表示は保持している手にしか効かない）
+  useEffect(() => {
+    const g = groupRef.current
+    if (!g) return
+    if (holder !== null) {
+      g.traverse((o) => o.layers.disable(LAYERS.INTERACTABLE))
+    } else {
+      g.traverse((o) => o.layers.enable(LAYERS.INTERACTABLE))
+    }
+  }, [holder])
 
   const restingWorldPose = useCallback(
     (outPos: Vector3, outQuat: Quaternion) => {
@@ -286,6 +299,7 @@ export const RangeWeapon = ({
           if (holderRef.current === null) grabViaClick('right')
         }}
         interactionText={interactionText}
+        enabled={holder === null}
       >
         {children}
       </Interactable>

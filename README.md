@@ -18,6 +18,10 @@ toming工房のシューティングレンジから切り出したもので、�
   `RangeWeapon` には組み込み済み（`hideControllerRay={false}` で無効化）。XRiftホストの
   @react-three/xr 実装（target-ray-space配下のBoxGeometryレイ・毎フレームvisible上書き→layersで消す）に
   依存するため、ホスト側が変わって見つからないときは何もしない安全設計
+- **保持中はインタラクト不能化（0.2.1）** — 握られている武器は `Interactable` を
+  `enabled=false` にし、さらに `LAYERS.INTERACTABLE` レイヤーを外す。ホストのレイビームは
+  このレイヤーに当たる限り描かれるため、これをしないと**構えた銃自体に反対の手のホバーレイが
+  出続ける**（レイ非表示は握っている手にしか効かない）。置くと両方復元
 - **`RingTargetDisc` + 的の道具箱** — ブルズアイ的・往復運動（壁時計同期＝通信なし）・リング得点・ポップ演出係数
 - **`CjkLabel`** — CanvasTextureによるCJK/絵文字対応テキスト（フォント同梱不要）
 - **`playPew` / `playHit`** — WebAudio合成の発射音・命中音（音源ファイル不要・距離減衰つき）

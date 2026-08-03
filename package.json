@@ -1,6 +1,6 @@
 {
   "name": "xrift-range",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shooting-range toolkit for react-three-fiber / WebXR worlds — projectile sim, trigger weapons, targets, hit FX, CJK labels. 射的レンジ構築キット",
   "type": "module",
   "main": "./lib/index.js",
